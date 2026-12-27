@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Leaf, Award, Users2, Lightbulb, Handshake, CircleDot } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Leaf, Award, Users2, Lightbulb, Handshake } from "lucide-react";
 import { PILLARS, AUDIENCES, SOLUTIONS, SHOW_SHOP } from "../data/content";
 import { SectionHead, CtaBand } from "../components/common/Blocks";
 import { useFetch } from "../lib/api";
@@ -199,15 +199,12 @@ function WhyUs() {
 function Partners() {
   return (
     <section className="border-y border-brand-line bg-white py-16" data-testid="home-partners">
-      <div className="container-x flex flex-col items-center gap-10 lg:flex-row lg:justify-between">
+      <div className="container-x flex flex-col items-center gap-6 lg:flex-row lg:justify-between">
         <div className="max-w-sm text-center lg:text-left">
           <div className="eyebrow"><Handshake className="h-3.5 w-3.5" /> Strategic partnerships</div>
           <h3 className="mt-3 text-2xl">Partnering with institutes, hotels and suppliers.</h3>
-          <Link to="/contact?type=partnership" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-primary" data-testid="partners-become">Become a partner <ArrowRight className="h-4 w-4" /></Link>
         </div>
-        <div className="grid flex-1 grid-cols-2 gap-4 sm:grid-cols-4 lg:max-w-2xl">
-          {[1, 2, 3, 4].map((n) => <div key={n} className="grid h-20 place-items-center rounded-xl border border-dashed border-brand-line text-xs font-semibold text-brand-sub"><CircleDot className="mb-1 h-4 w-4" />[Partner logo]</div>)}
-        </div>
+        <Link to="/contact?type=partnership" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-primary" data-testid="partners-become">Become a partner <ArrowRight className="h-4 w-4" /></Link>
       </div>
     </section>
   );
