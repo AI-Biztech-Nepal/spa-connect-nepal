@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { SHOW_SHOP } from "../data/content";
 import { createClient } from "@supabase/supabase-js";
 
 // The app talks to auth only through this file.
@@ -100,7 +101,7 @@ function AuthForm({ up }) {
   return (
     <form onSubmit={submit} className="w-full max-w-sm space-y-4" data-testid={up ? "sign-up-form" : "sign-in-form"}>
       <h1 className="font-serif text-3xl">{up ? "Create your account" : "Sign in"}</h1>
-      <p className="text-sm text-brand-sub">{up ? "Track your orders, assessment reports and enquiries in one place." : "Welcome back."}</p>
+      <p className="text-sm text-brand-sub">{up ? `Track your ${SHOW_SHOP ? "orders, " : ""}assessment reports and enquiries in one place.` : "Welcome back."}</p>
       {up && <label className="block"><span className="field-label">Full name</span><input className={field} required autoComplete="name" value={f.name} onChange={set("name")} /></label>}
       <label className="block"><span className="field-label">Email</span><input className={field} type="email" required autoComplete="email" value={f.email} onChange={set("email")} data-testid="auth-email" /></label>
       <label className="block"><span className="field-label">Password</span><input className={field} type="password" required minLength={up ? 8 : undefined} autoComplete={up ? "new-password" : "current-password"} value={f.password} onChange={set("password")} data-testid="auth-password" />

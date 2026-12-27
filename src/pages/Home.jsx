@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Leaf, Award, Users2, Lightbulb, Quote, Handshake, CircleDot } from "lucide-react";
-import { PILLARS, AUDIENCES, SOLUTIONS } from "../data/content";
+import { ArrowRight, ArrowUpRight, Leaf, Award, Users2, Lightbulb, Handshake, CircleDot } from "lucide-react";
+import { PILLARS, AUDIENCES, SOLUTIONS, SHOW_SHOP } from "../data/content";
 import { SectionHead, CtaBand } from "../components/common/Blocks";
 import { useFetch } from "../lib/api";
 
@@ -33,10 +33,10 @@ function Hero() {
 
 function PillarCards() {
   return (
-    <div className="container-x relative z-10 -mt-32 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5" data-testid="home-pillars">
+    <div className={`container-x relative z-10 -mt-32 grid grid-cols-2 gap-4 ${SHOW_SHOP ? "md:grid-cols-3 lg:grid-cols-5" : "lg:grid-cols-4"}`} data-testid="home-pillars">
       {PILLARS.map((p, i) => (
         <Link key={p.key} to={p.to} data-testid={`pillar-${p.key}`} style={{ animationDelay: `${i * 80}ms` }}
-          className="card-soft card-soft-hover group flex animate-fade-up flex-col p-6 last:col-span-2 md:last:col-span-1">
+          className={`card-soft card-soft-hover group flex animate-fade-up flex-col p-6 ${SHOW_SHOP ? "last:col-span-2 md:last:col-span-1" : ""}`}>
           <span className={`grid h-12 w-12 place-items-center rounded-full text-white ${i % 2 ? "bg-[#3d8b78]" : "bg-brand-primary"}`}><p.icon className="h-5 w-5" /></span>
           <h3 className="mt-6 font-sans text-[17px] font-bold text-brand-ink">{p.title}</h3>
           <p className="text-xs text-brand-sub">{p.sub}</p>
@@ -196,23 +196,6 @@ function WhyUs() {
   );
 }
 
-function Stories() {
-  return (
-    <section className="container-x py-24" data-testid="home-testimonials">
-      <SectionHead eyebrow="Testimonials & success stories" title="What our clients say." text="Client stories will appear here. The cards below are placeholders to be replaced with real, approved testimonials." />
-      <div className="mt-12 grid gap-5 md:grid-cols-3">
-        {[1, 2, 3].map((n) => (
-          <div key={n} className="card-soft p-8" data-testid={`testimonial-placeholder-${n}`}>
-            <Quote className="h-7 w-7 text-brand-accent" />
-            <p className="mt-5 font-serif text-xl italic leading-relaxed text-brand-ink/70">[Client testimonial placeholder — add a real quote from a spa, salon or hotel client.]</p>
-            <div className="mt-6 border-t border-brand-line pt-4 text-sm"><div className="font-bold">[Client name]</div><div className="text-xs text-brand-sub">[Business, City]</div></div>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 function Partners() {
   return (
     <section className="border-y border-brand-line bg-white py-16" data-testid="home-partners">
@@ -242,7 +225,6 @@ export default function Home() {
       <FeaturedCourses />
       <WhyUs />
       <InsightsPreview />
-      <Stories />
       <Partners />
       <CtaBand title="Ready to grow your wellness business?" text="Book a consultation or start with our free business assessment to see where you stand." to="/consultancy#book" label="Book a Consultation" />
     </div>

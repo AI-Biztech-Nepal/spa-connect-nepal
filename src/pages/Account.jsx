@@ -1,4 +1,5 @@
 import { Link, Navigate } from "react-router-dom";
+import { SHOW_SHOP } from "../data/content";
 import { ArrowRight } from "lucide-react";
 import { Show, useUser } from "@/lib/auth";
 import { useFetch, useMe, npr } from "../lib/api";
@@ -37,10 +38,10 @@ function AccountBody() {
         {!loaded ? <p className="text-sm text-brand-sub">Loading…</p> : nothing ? (
           <div className="border-y border-brand-line py-14" data-testid="account-empty">
             <p className="font-serif text-[26px]">Nothing here yet</p>
-            <p className="mt-2 max-w-md text-[15px] leading-relaxed text-brand-sub">Orders, assessment reports and messages you send us will appear here, so you can come back to them any time.</p>
+            <p className="mt-2 max-w-md text-[15px] leading-relaxed text-brand-sub">{SHOW_SHOP ? "Orders, assessment" : "Assessment"} reports and messages you send us will appear here, so you can come back to them any time.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/assessment" className="btn-primary">Take the free assessment</Link>
-              <Link to="/shop" className="btn-ghost">Visit the store</Link>
+              {SHOW_SHOP && <Link to="/shop" className="btn-ghost">Visit the store</Link>}
             </div>
           </div>
         ) : (

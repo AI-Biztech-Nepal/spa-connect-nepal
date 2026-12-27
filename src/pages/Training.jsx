@@ -16,7 +16,7 @@ export default function Training() {
   return (
     <div data-testid="training-page">
       <PageHero testid="training-hero" tag="Spa Academy · Collaborative learning" title="Learn Skills." italic="Build Careers."
-        text="Professional training in spa therapy, Ayurveda, beauty, management and hospitality — for aspiring professionals, working therapists, managers, owners and institutes."
+        text="We connect you with trusted training academies that match your learning interests and professional aspirations. Explore training opportunities in Spa Therapy, Ayurveda, Beauty, Management and Hospitality."
         image="/img/retreat-misty.jpg" primary={{ to: "#catalogue", label: "Explore Courses" }} secondary={{ to: "#partner", label: "Become a Training Partner" }}
         badge={{ eyebrow: "Practical first", text: "Hands-on learning designed with industry needs in mind." }} />
 

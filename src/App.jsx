@@ -5,6 +5,7 @@ import { SignIn, SignUp, AuthProvider } from "@/lib/auth";
 import { Toaster } from "./components/ui/sonner";
 
 import { CartProvider } from "./lib/cart";
+import { SHOW_SHOP } from "./data/content";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import Home from "./pages/Home";
@@ -90,10 +91,12 @@ function App() {
                 <Route path="/training" element={<Training />} />
                 <Route path="/training/:slug" element={<CourseDetail />} />
                 <Route path="/luxury-advisory" element={<LuxuryAdvisory />} />
-                <Route path="/shop" element={<Shop />} />
-                <Route path="/shop/:slug" element={<ProductDetail />} />
-                <Route path="/cart" element={<Cart />} />
-                <Route path="/checkout" element={<Checkout />} />
+                {SHOW_SHOP && <>
+                  <Route path="/shop" element={<Shop />} />
+                  <Route path="/shop/:slug" element={<ProductDetail />} />
+                  <Route path="/cart" element={<Cart />} />
+                  <Route path="/checkout" element={<Checkout />} />
+                </>}
                 <Route path="/insights" element={<Insights />} />
                 <Route path="/insights/:slug" element={<ArticleDetail />} />
                 <Route path="/contact" element={<Contact />} />

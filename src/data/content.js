@@ -11,6 +11,9 @@ export const CONTACT = {
   email: "concierge@spaconnectnepal.com",
 };
 
+// The storefront is hidden for now. Set to true to bring back its pages, links and cart.
+export const SHOW_SHOP = false;
+
 export const NAV = [
   { key: "about", label: "About", to: "/#about" },
   {
@@ -23,7 +26,7 @@ export const NAV = [
     ],
   },
   { key: "academy", label: "Academy", to: "/training" },
-  { key: "shop", label: "E-commerce", to: "/shop" },
+  ...(SHOW_SHOP ? [{ key: "shop", label: "E-commerce", to: "/shop" }] : []),
   { key: "insights", label: "Insights", to: "/insights" },
   { key: "contact", label: "Contact", to: "/contact" },
 ];
@@ -31,7 +34,7 @@ export const NAV = [
 export const PILLARS = [
   { key: "digital", title: "Digital Marketing", sub: "Grow Your Brand", to: "/digital-marketing", icon: Megaphone },
   { key: "consultancy", title: "Business Consultancy", sub: "Discuss Your Business", to: "/consultancy", icon: Briefcase },
-  { key: "shop", title: "E-commerce", sub: "Explore the Marketplace", to: "/shop", icon: ShoppingCart },
+  ...(SHOW_SHOP ? [{ key: "shop", title: "E-commerce", sub: "Explore the Marketplace", to: "/shop", icon: ShoppingCart }] : []),
   { key: "training", title: "Training & Education", sub: "Explore Learning", to: "/training", icon: GraduationCap },
   { key: "hr", title: "HR Services", sub: "Find the Right People", to: "/hr-workforce", icon: Users },
 ];

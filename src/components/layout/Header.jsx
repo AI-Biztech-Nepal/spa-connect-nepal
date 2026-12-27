@@ -5,7 +5,7 @@ import { ArrowRight, ChevronDown, Menu, ShoppingBag, LayoutDashboard, User } fro
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "../ui/sheet";
 import { useCart } from "../../lib/cart";
 import { useMe } from "../../lib/api";
-import { NAV } from "../../data/content";
+import { NAV, SHOW_SHOP } from "../../data/content";
 
 function Dropdown({ item }) {
   return (
@@ -63,10 +63,10 @@ export default function Header() {
           )))}
         </nav>
         <div className="flex items-center gap-3 sm:gap-4">
-          <Link to="/cart" data-testid="header-cart" className="relative rounded-full p-2 text-brand-ink transition-colors hover:bg-brand-mint">
+          {SHOW_SHOP && <Link to="/cart" data-testid="header-cart" className="relative rounded-full p-2 text-brand-ink transition-colors hover:bg-brand-mint">
             <ShoppingBag className="h-5 w-5" />
             {count > 0 && <span data-testid="cart-count" className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-brand-accent px-1 text-[10px] font-bold text-white">{count}</span>}
-          </Link>
+          </Link>}
           <AccountLinks isStaff={isStaff} />
           <Link to="/contact" data-testid="header-cta" className="btn-primary hidden !px-5 !py-2.5 !text-[13px] xl:inline-flex">
             Let's Grow Together <ArrowRight className="h-4 w-4" />

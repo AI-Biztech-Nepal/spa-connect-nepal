@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, MapPin, MessageCircle, Mail } from "lucide-react";
-import { CONTACT } from "../../data/content";
+import { CONTACT, SHOW_SHOP } from "../../data/content";
 
 const cols = [
   { title: "Quick Links", links: [["Digital Marketing", "/digital-marketing"], ["Business Consultancy", "/consultancy"], ["Spa Academy", "/training"], ["Business Assessment", "/assessment"], ["Industry Insights", "/insights"]] },
-  { title: "Growth Solutions", links: [["Luxury Advisory", "/luxury-advisory"], ["HR & Workforce", "/hr-workforce"], ["Careers & Jobs", "/hr-workforce#jobs"], ["Spa Store", "/shop"], ["Build Your Marketing Plan", "/digital-marketing/build"]] },
+  { title: "Growth Solutions", links: [["Luxury Advisory", "/luxury-advisory"], ["HR & Workforce", "/hr-workforce"], ["Careers & Jobs", "/hr-workforce#jobs"], ...(SHOW_SHOP ? [["Spa Store", "/shop"]] : []), ["Build Your Marketing Plan", "/digital-marketing/build"]] },
 ];
 
 export default function Footer() {
