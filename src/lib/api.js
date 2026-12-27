@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import { useAuth } from "@/lib/auth";
 
-export const API = "/api";
+// Empty on Vercel. The cPanel copy (npm run build:cpanel) calls the Vercel backend.
+export const API = `${import.meta.env.VITE_API_ORIGIN || ""}/api`;
 export const http = axios.create({ baseURL: API });
 
 export const npr = (n) => `NPR ${Number(n || 0).toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;

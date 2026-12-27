@@ -15,6 +15,9 @@ The rebuild runs locally, with the frontend and the full backend.
 - No accounts are needed. The database is PGlite (real Postgres in-process), stored in `.data/` (git-ignored, safe to delete).
 - Sign-in is a dev form (pick Admin / Team / Customer). It only works locally, because `DEV_AUTH` is never on in Vercel.
 
+## Host the frontend on cPanel
+Run `npm run build:cpanel`, then upload and extract `dist/spa-connect-cpanel.zip` in `public_html`. The backend stays on Vercel; `api/index.js` lists the domains allowed to call it. Every frontend change needs a new zip.
+
 ## Layout
 - `src/`: React (Vite and Tailwind 3). Auth goes only through `src/lib/auth.jsx` (Supabase Auth, or the dev sign-in).
 - `server/`:

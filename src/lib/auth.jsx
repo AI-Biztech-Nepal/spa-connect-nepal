@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { SHOW_SHOP } from "../data/content";
+import { API } from "./api";
 import { createClient } from "@supabase/supabase-js";
 
 // The app talks to auth only through this file.
@@ -133,7 +134,7 @@ export function AuthProvider({ children }) {
     let cancelled = false;
     const load = async (attempt = 0) => {
       try {
-        const cfg = await (await fetch("/api/auth/config")).json();
+        const cfg = await (await fetch(`${API}/auth/config`)).json();
         if ("enabled" in cfg) {
           MODE = cfg.enabled ? "supabase" : cfg.dev ? "dev" : "off";
           if (MODE === "supabase") sb ||= createClient(cfg.url, cfg.anon_key);

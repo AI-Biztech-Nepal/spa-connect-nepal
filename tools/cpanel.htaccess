@@ -1,0 +1,17 @@
+RewriteEngine On
+
+# Cloudflare sits in front, so read the visitor's scheme from its header. The backend only accepts the https site.
+RewriteCond %{HTTP:X-Forwarded-Proto} =http
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=302,L]
+
+# React handles page addresses such as /training. Real files and missing assets are left alone.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule !^(assets|img|cgi-bin|\.well-known)/ /index.html [L]
+
+# Always fetch the current page, so a new upload shows straight away.
+<IfModule mod_headers.c>
+  <Files "index.html">
+    Header set Cache-Control "no-cache"
+  </Files>
+</IfModule>
