@@ -4,11 +4,10 @@ import {
   PenTool, BarChart3, MessagesSquare, Sparkles, Building2, Hotel, Store, UserCheck, BookOpen, Cpu,
 } from "lucide-react";
 
-// Placeholder contact details carried over from the Stitch design — replace with real ones.
 export const CONTACT = {
-  address: "Heritage Plaza, Level 4, Durbarmarg, Kathmandu 44600, Nepal",
-  whatsapp: "+977 980 123 4567",
-  email: "concierge@spaconnectnepal.com",
+  address: "Thapagaun, New Baneshwor, Kathmandu",
+  whatsapp: "+977 985 116 5884",
+  email: "info@spaconnectnepal.com",
 };
 
 // The storefront is hidden for now. Set to true to bring back its pages, links and cart.
